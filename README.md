@@ -1,1 +1,3 @@
-# bahar-e-kalam
+# بہارِ کلام
+حمد، نعت، نظم، کلام، منقبت اور رباعی پڑھنے کی ایپ۔ Designed by Hafiz Mohsin Salfi
+نیا کلام `data.js` میں شامل کیا جاتا ہے۔
