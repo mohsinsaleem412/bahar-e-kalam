@@ -10,6 +10,15 @@ const CATS = [
   { key: 'rubai', label: 'رباعی', badge: 'ر' },
   { key: 'fav', label: 'پسندیدہ', badge: '♥' },
 ];
+const SECTIONS = ['hamd', 'naat', 'nazm', 'kalam', 'manqabat', 'rubai'];
+const THEMES = [
+  { key: 'emerald', label: 'زمردی رات' },
+  { key: 'sunset', label: 'سنہری غروب' },
+  { key: 'blue', label: 'نیلی سحر' },
+  { key: 'purple', label: 'شاہی جامنی' },
+];
+let theme = THEMES.some(t => t.key === localStorage.getItem('bahar-theme'))
+  ? localStorage.getItem('bahar-theme') : 'emerald';
 const catLabel = k => (CATS.find(c => c.key === k) || {}).label || k;
 const catBadge = k => (CATS.find(c => c.key === k) || {}).badge || '✦';
 
@@ -39,19 +48,27 @@ function counts() {
 }
 
 function renderCounts() {
-  const c = counts();
-  $('heroCounts').innerHTML = ['hamd', 'naat', 'nazm', 'kalam', 'manqabat', 'rubai']
-    .map(k => `<span class="count-pill">${catLabel(k)} <b>${c[k]}</b></span>`).join('');
+  $('totalPill').innerHTML = 'کل کلام <span class="num">' + DATA.length + '</span>';
 }
 
+/* چھ حصے برابر گرڈ میں (3 + 3) */
 function renderChips() {
   const c = counts();
-  $('chips').innerHTML = CATS.map(cat =>
-    `<button class="chip${activeCat === cat.key ? ' active' : ''}" data-cat="${cat.key}">${cat.label}<span class="num">${c[cat.key]}</span></button>`
+  $('sectionGrid').innerHTML = SECTIONS.map(k =>
+    `<button class="section-card${activeCat === k ? ' active' : ''}" data-cat="${k}" aria-pressed="${activeCat === k}">
+       <span class="badge">${catBadge(k)}</span>
+       <span class="slabel">${catLabel(k)}</span>
+       <span class="scount"><span class="num">${c[k]}</span> کلام</span>
+     </button>`
   ).join('');
-  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => {
-    activeCat = b.dataset.cat; renderChips(); renderList(); syncNav();
+  $('sectionGrid').querySelectorAll('.section-card').forEach(b => b.onclick = () => {
+    activeCat = activeCat === b.dataset.cat ? 'all' : b.dataset.cat;
+    renderChips(); renderList(); syncNav();
   });
+  $('allBtn').classList.toggle('on', activeCat === 'all');
+  $('listTitle').textContent =
+    activeCat === 'all' ? 'تمام کلام' :
+    activeCat === 'fav' ? 'پسندیدہ کلام' : catLabel(activeCat);
 }
 
 function filtered() {
@@ -81,6 +98,7 @@ function renderList() {
     </button>`).join('');
   list.querySelectorAll('.kalam-card').forEach(b => b.onclick = () => openKalam(b.dataset.id));
 
+  $('listCount').textContent = items.length;
   if (items.length) { empty.hidden = true; return; }
   empty.hidden = false;
   if (DATA.length === 0) {
@@ -102,7 +120,19 @@ function escapeHtml(s) {
 
 function show(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  $('bottomBar').hidden = view === 'read';
   window.scrollTo({ top: 0 });
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('bahar-theme', theme);
+  $('themeGrid').innerHTML = THEMES.map(t =>
+    `<button class="theme-box thumb-${t.key}${theme === t.key ? ' active' : ''}" data-theme="${t.key}" aria-pressed="${theme === t.key}"><span>${t.label}</span></button>`
+  ).join('');
+  $('themeGrid').querySelectorAll('.theme-box').forEach(b => b.onclick = () => {
+    theme = b.dataset.theme; applyTheme();
+  });
 }
 
 function openKalam(id) {
@@ -132,6 +162,7 @@ function renderFavBtn() {
 function applyFont() {
   $('readText').style.fontSize = fontSize + 'px';
   $('fontSizeNum').textContent = fontSize;
+  $('setFontSizeNum').textContent = fontSize;
   localStorage.setItem('bahar-font', String(fontSize));
 }
 
@@ -150,6 +181,9 @@ function kalamPlainText() {
 
 $('fontPlus').onclick = () => { fontSize = Math.min(40, fontSize + 2); applyFont(); };
 $('fontMinus').onclick = () => { fontSize = Math.max(18, fontSize - 2); applyFont(); };
+$('setFontPlus').onclick = $('fontPlus').onclick;
+$('setFontMinus').onclick = $('fontMinus').onclick;
+$('allBtn').onclick = () => { activeCat = 'all'; renderChips(); renderList(); syncNav(); };
 $('favBtn').onclick = () => {
   if (!current) return;
   const f = favs();
@@ -175,7 +209,7 @@ $('shareBtn').onclick = async () => {
   }
 };
 $('backBtn').onclick = () => history.back();
-window.addEventListener('popstate', () => { show('home'); renderChips(); renderList(); });
+window.addEventListener('popstate', () => { currentView = 'home'; show('home'); renderChips(); renderList(); syncNav(); });
 
 const searchInput = $('search');
 searchInput.addEventListener('input', () => {
@@ -188,32 +222,36 @@ $('clearSearch').onclick = () => {
   renderList(); searchInput.focus();
 };
 
+let currentView = 'home';
 function syncNav() {
   document.querySelectorAll('.nav-btn').forEach(b =>
     b.classList.toggle('active',
-      (b.dataset.nav === 'fav' && activeCat === 'fav') ||
-      (b.dataset.nav === 'all' && activeCat !== 'fav')));
+      b.dataset.nav === currentView ||
+      (b.dataset.nav === 'fav' && currentView === 'home' && activeCat === 'fav') ||
+      (b.dataset.nav === 'home' && currentView === 'home' && activeCat !== 'fav')));
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
-  if (b.dataset.nav === 'about') { $('aboutSheet').hidden = false; return; }
-  activeCat = b.dataset.nav === 'fav' ? 'fav' : 'all';
+  const nav = b.dataset.nav;
+  if (nav === 'settings' || nav === 'about') { currentView = nav; show(nav); syncNav(); return; }
+  currentView = 'home';
+  activeCat = nav === 'fav' ? 'fav' : 'all';
   show('home'); renderChips(); renderList(); syncNav();
 });
-$('aboutClose').onclick = () => { $('aboutSheet').hidden = true; };
-$('aboutSheet').addEventListener('click', e => { if (e.target.id === 'aboutSheet') e.target.hidden = true; });
 
 let deferredInstall = null;
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false;
+  e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false; $('installBtn2').hidden = false;
 });
-$('installBtn').onclick = async () => {
+const doInstall = async () => {
   if (!deferredInstall) return;
   deferredInstall.prompt();
   await deferredInstall.userChoice;
-  deferredInstall = null; $('installBtn').hidden = true;
+  deferredInstall = null; $('installBtn').hidden = true; $('installBtn2').hidden = true;
 };
+$('installBtn').onclick = doInstall;
+$('installBtn2').onclick = doInstall;
 
-renderCounts(); renderChips(); renderList(); syncNav();
+applyTheme(); applyFont(); renderCounts(); renderChips(); renderList(); syncNav();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () =>
