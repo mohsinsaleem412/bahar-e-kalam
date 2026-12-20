@@ -12,10 +12,10 @@ const CATS = [
 ];
 const SECTIONS = ['hamd', 'naat', 'manqabat', 'nazm', 'kalam', 'rubai'];
 const THEMES = [
-  { key: 'emerald', label: 'زمردی رات' },
-  { key: 'sunset', label: 'سنہری غروب' },
-  { key: 'blue', label: 'نیلی سحر' },
-  { key: 'purple', label: 'شاہی جامنی' },
+  { key: 'emerald', label: 'زمردی' },
+  { key: 'sunset', label: 'سنہری' },
+  { key: 'blue', label: 'نیلی' },
+  { key: 'purple', label: 'جامنی' },
 ];
 let theme = THEMES.some(t => t.key === localStorage.getItem('bahar-theme'))
   ? localStorage.getItem('bahar-theme') : 'emerald';
