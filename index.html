@@ -12,36 +12,36 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wallpapers.css?v=5">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="wallpapers.css?v=6">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <main id="app">
   <!-- HOME -->
   <section id="view-home" class="view active">
-    <div class="toprow">
-      <span class="dpill" id="totalPill"></span>
-      <span class="dpill gold-pill">بہارِ کلام</span>
-    </div>
-
-    <header class="hero glass">
-      <div class="hero-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg>
+    <header class="appbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></span>
+        <span class="brand-text"><h1>بہارِ کلام</h1><small>حمد، نعت، منقبت، نظم، کلام اور رباعی</small></span>
       </div>
-      <h1>بہارِ کلام</h1>
-      <p class="tagline">حمد، نعت، منقبت، نظم، کلام اور رباعی کا مجموعہ</p>
+      <span class="dpill" id="totalPill"></span>
     </header>
 
     <div class="search-wrap glass">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="search" type="search" placeholder="عنوان، شاعر یا لفظ تلاش کریں…" autocomplete="off">
+      <input id="search" type="search" placeholder="عنوان، شاعر یا مصرع تلاش کریں…" autocomplete="off">
       <button id="clearSearch" class="clear-btn" hidden aria-label="تلاش صاف کریں">✕</button>
     </div>
 
-    <div class="sechead"><h2>حصے</h2><button id="allBtn" class="pill-btn">سب دیکھیں</button></div>
     <nav class="section-grid" id="sectionGrid" aria-label="حصے"></nav>
 
-    <div class="sechead"><h2 id="listTitle">تمام کلام</h2><span class="list-count num" id="listCount"></span></div>
+    <button id="continueCard" class="continue-card glass" hidden>
+      <span class="cont-label">وہیں سے آگے پڑھیں</span>
+      <span class="cont-title" id="continueTitle"></span>
+      <span class="cont-sub" id="continueSub"></span>
+    </button>
+
+    <div class="sechead"><h2 id="listTitle">تازہ کلام</h2><span class="list-count num" id="listCount"></span></div>
     <div id="list" class="list"></div>
     <div id="empty" class="empty glass" hidden></div>
 
@@ -65,6 +65,7 @@
         <span class="font-label">فونٹ <b id="setFontSizeNum" class="num"></b></span>
         <button id="setFontPlus" aria-label="فونٹ بڑا">+</button>
       </div>
+      <p class="font-preview">بہارِ کلام</p>
     </div>
     <div class="glass card">
       <h3>ایپ</h3>
@@ -78,9 +79,7 @@
   <section id="view-about" class="view">
     <h2 class="page-title">تعارف</h2>
     <div class="glass card about-card">
-      <div class="hero-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg>
-      </div>
+      <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></div>
       <h3 class="about-name">بہارِ کلام</h3>
       <p>حمد، نعت، منقبت، نظم، کلام اور رباعی پڑھنے کی ایپ۔ پسندیدہ کلام محفوظ کریں، تلاش کریں، فونٹ بڑا چھوٹا کریں، کاپی اور شیئر کریں۔</p>
       <p class="credit big">Designed by Hafiz Mohsin Salfi</p>
@@ -90,26 +89,28 @@
 
   <!-- READING -->
   <section id="view-read" class="view">
-    <div class="read-top">
+    <div class="read-chrome" id="readChromeTop">
       <button id="backBtn" class="pill-btn glass">‹ واپس</button>
       <span id="readCat" class="read-cat"></span>
     </div>
-    <article class="read-card glass">
+    <article class="read-card glass" id="readCard" title="اسکرین چھوئیں تو بٹن چھپ جائیں گے">
       <h2 id="readTitle"></h2>
       <p id="readPoet" class="poet"></p>
       <div class="divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
       <p id="readArabic" class="arabic" hidden></p>
       <div id="readText" class="kalam-text"></div>
+      <div class="end-mark" aria-hidden="true">✦</div>
     </article>
-    <div class="read-actions">
-      <div class="font-ctl glass" role="group" aria-label="فونٹ کا سائز">
-        <button id="fontMinus" aria-label="فونٹ چھوٹا">−</button>
-        <span class="font-label">فونٹ <b id="fontSizeNum" class="num"></b></span>
-        <button id="fontPlus" aria-label="فونٹ بڑا">+</button>
-      </div>
+    <p class="read-hint" id="readHint">اسکرین چھوئیں تو بٹن چھپ جائیں گے، صرف کلام رہے گا</p>
+    <div class="read-actions read-chrome" id="readChromeBottom">
       <button id="favBtn" class="action-btn glass"></button>
       <button id="copyBtn" class="action-btn glass">کاپی</button>
       <button id="shareBtn" class="action-btn gold">شیئر</button>
+      <div class="font-ctl glass" role="group" aria-label="فونٹ کا سائز">
+        <button id="fontMinus" aria-label="فونٹ چھوٹا">−</button>
+        <span class="font-label"><b id="fontSizeNum" class="num"></b></span>
+        <button id="fontPlus" aria-label="فونٹ بڑا">+</button>
+      </div>
     </div>
     <p id="toast" class="toast" hidden></p>
   </section>
@@ -122,7 +123,7 @@
   <button data-nav="about" class="nav-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.5" fill="currentColor"/></svg><span>تعارف</span></button>
 </nav>
 
-<script src="data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
