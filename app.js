@@ -102,7 +102,7 @@ function renderList() {
         ${firstLine(d) ? `<span class="first-line">${escapeHtml(firstLine(d))}</span>` : ''}
         <span class="sub"><span class="chip">${catLabel(d.category)}</span>${d.poet ? '<span class="poet-name">' + escapeHtml(d.poet) + '</span>' : ''}</span>
       </span>
-      ${f.has(d.id) ? '<span class="heart" aria-label="پسندیدہ">♥</span>' : '<span class="chev" aria-hidden="true">‹</span>'}
+      ${f.has(d.id) ? '<span class="heart" aria-label="پسندیدہ">♥</span>' : '<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
     </button>`).join('');
   list.querySelectorAll('.kalam-card').forEach(b => b.onclick = () => openKalam(b.dataset.id));
 
