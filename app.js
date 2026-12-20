@@ -56,7 +56,6 @@ function renderChips() {
   const c = counts();
   $('sectionGrid').innerHTML = SECTIONS.map(k =>
     `<button class="section-card${activeCat === k ? ' active' : ''}" data-cat="${k}" aria-pressed="${activeCat === k}">
-       <span class="badge">${catBadge(k)}</span>
        <span class="slabel">${catLabel(k)}</span>
        <span class="scount"><span class="num">${c[k]}</span> کلام</span>
      </button>`

@@ -1,6 +1,6 @@
-const CACHE = 'bahar-e-kalam-v2';
+const CACHE = 'bahar-e-kalam-v3';
 const ASSETS = [
-  '.', 'index.html', 'styles.css?v=2', 'app.js?v=2', 'data.js?v=2', 'manifest.json', 'wallpapers.css?v=2',
+  '.', 'index.html', 'styles.css?v=3', 'app.js?v=3', 'data.js?v=3', 'manifest.json', 'wallpapers.css?v=3',
   'fonts/NotoNastaliqUrdu-Regular.woff2', 'fonts/NotoNastaliqUrdu-Bold.woff2',
   'fonts/NotoNaskhArabic-Regular.woff2', 'fonts/NotoNaskhArabic-Bold.woff2',
   'fonts/Roboto-Regular.woff2', 'fonts/Roboto-Bold.woff2',
