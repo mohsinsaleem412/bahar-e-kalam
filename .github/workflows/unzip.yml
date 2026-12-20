@@ -1,0 +1,39 @@
+name: Unzip app
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unzip.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and publish files
+        run: |
+          set -eux
+          rm -rf /tmp/unzipped
+          mkdir -p /tmp/unzipped
+          unzip -o bahar-e-kalam.zip -d /tmp/unzipped
+          find /tmp/unzipped -name __MACOSX -type d -prune -exec rm -rf {} +
+          find /tmp/unzipped -name .DS_Store -delete
+          SRC=/tmp/unzipped
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/unzipped -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$FOUND" ]; then SRC=$(dirname "$FOUND"); fi
+          fi
+          echo "Source: $SRC"
+          find "$SRC" -maxdepth 2 -print | sort
+          rm -rf "$SRC/.git" "$SRC/.github"
+          rm -f README.md
+          cp -a "$SRC"/. .
+          rm -f bahar-e-kalam.zip
+          rm -f .github/workflows/unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish Bahar-e-Kalam PWA"
+          git push
