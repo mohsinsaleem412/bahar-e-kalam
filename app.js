@@ -4,13 +4,13 @@ const CATS = [
   { key: 'all', label: 'سب' },
   { key: 'hamd', label: 'حمد', badge: 'ح' },
   { key: 'naat', label: 'نعت', badge: 'ع' },
+  { key: 'manqabat', label: 'منقبت', badge: 'م' },
   { key: 'nazm', label: 'نظم', badge: 'ن' },
   { key: 'kalam', label: 'کلام', badge: 'ک' },
-  { key: 'manqabat', label: 'منقبت', badge: 'م' },
   { key: 'rubai', label: 'رباعی', badge: 'ر' },
   { key: 'fav', label: 'پسندیدہ', badge: '♥' },
 ];
-const SECTIONS = ['hamd', 'naat', 'nazm', 'kalam', 'manqabat', 'rubai'];
+const SECTIONS = ['hamd', 'naat', 'manqabat', 'nazm', 'kalam', 'rubai'];
 const THEMES = [
   { key: 'emerald', label: 'زمردی رات' },
   { key: 'sunset', label: 'سنہری غروب' },

@@ -64,16 +64,16 @@ h1{font-family:var(--sans);font-weight:700;font-size:34px;line-height:1.7;margin
 .pill-btn.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;border-color:var(--gold)}
 
 /* چھ حصے — برابر گرڈ 3 + 3، سب کارڈ ایک جتنے */
-.section-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:9px}
+.section-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:7px}
 .section-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-height:74px;height:100%;border-radius:18px;padding:7px 4px 6px;color:#fff;text-align:center;
+  min-height:58px;height:100%;border-radius:14px;padding:4px 3px 3px;color:#fff;text-align:center;
   background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,var(--tint));
   border:1px solid var(--line);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
   box-shadow:0 16px 36px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.35);transition:.15s}
 .section-card:active{transform:scale(.97)}
-.section-card .slabel{font-family:var(--nastaliq);font-weight:700;font-size:19px;line-height:1.95;color:#fff;
+.section-card .slabel{font-family:var(--sans);font-weight:700;font-size:17px;line-height:1.6;color:#fff;
   text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.section-card .scount{font-family:var(--sans);font-size:12px;line-height:1.5;color:rgba(255,255,255,.92)}
+.section-card .scount{font-family:var(--sans);font-size:11px;line-height:1.35;color:rgba(255,255,255,.92)}
 .section-card .scount .num{color:var(--gold2);font-weight:700}
 .section-card.active{border-color:var(--gold);background:linear-gradient(160deg,rgba(232,196,118,.42),rgba(232,196,118,.14) 55%,var(--tint));
   box-shadow:0 16px 36px rgba(0,0,0,.4),0 0 0 1.5px var(--gold),inset 0 1px 0 rgba(255,255,255,.45)}
@@ -163,4 +163,4 @@ h1{font-family:var(--sans);font-weight:700;font-size:34px;line-height:1.7;margin
 .nav-btn svg{width:22px;height:22px}
 .nav-btn.active{color:var(--gold2);background:rgba(232,196,118,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 @media (max-width:380px){h1{font-size:32px}.read-card h2{font-size:29px}
-  .section-card{min-height:68px}.section-card .slabel{font-size:17.5px}.theme-box{height:64px}}
+  .section-card{min-height:54px}.section-card .slabel{font-size:16px}.theme-box{height:64px}}
