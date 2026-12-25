@@ -1,5 +1,8 @@
 # بہارِ کلام
 
+## v16 (25 Dec 2026) — نیا پس منظر نقش
+محسن کا دیا ہوا سنہرا اسلامی ستارہ نقش پس منظر میں لگا: پرانی ترچھی لائنوں والا نقش ختم، نیا نقش پوری اسکرین پر fixed پس منظر میں، صرف پیچھے، مواد کے اوپر نہیں۔ نقش کی لائنز سفید سے الگ کر کے ہلکا ماسک بنایا (`images/pattern-mask.webp`، 35KB، seamless tile) اور رنگ ہر تھیم کے ساتھ blend ہے: Emerald سنہرا/زمردی، Golden گرم سنہرا، Blue نیلا/سنہرا، Purple جامنی/سنہرا — نقش نظر آتا ہے مگر پڑھنے میں رکاوٹ نہیں، کارڈ glass اوپر رہتے ہیں۔ آف لائن precache میں شامل۔ باقی v15 جیسا ہی: Settings English، چار تھیم دائرے، کل کلام گولی گہرے متن میں، آئیکن، اسلم نام، چپس/خانے چھوٹے، `data.js` خالی۔
+
 ## v15 (25 Dec 2026) — Settings in English, theme circles
 Settings screen is now fully in English (Settings / Theme / Font Size / Install App / Version, Roboto, LTR); bottom-bar Settings label is English too. Theme big preview boxes removed — four small circles in one row like the Auqat-e-Namaz app (Emerald, Golden, Blue, Purple), English name under each circle, gold ring + check on the selected one; same theme ids/storage, saved theme preserved. Hero کل کلام pill is now solid gold with dark bold text (was gold-on-gold, unreadable); all gold backgrounds audited for dark text on every theme. Rest of the app stays Urdu; icon, Aslam name text, smaller chips/boxes, offline and features unchanged from v14.
 

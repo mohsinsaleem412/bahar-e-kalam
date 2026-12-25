@@ -1,15 +1,16 @@
-/* بہارِ کلام v15 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
-const CACHE = 'bahar-e-kalam-v15';
+/* بہارِ کلام v16 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
+const CACHE = 'bahar-e-kalam-v16';
 const ASSETS = [
   '.', 'index.html',
-  'styles.css?v=15', 'wallpapers.css?v=15', 'app.js?v=15', 'data.js?v=15',
+  'styles.css?v=16', 'wallpapers.css?v=16', 'app.js?v=16', 'data.js?v=16',
   'manifest.json', 'fonts/aslam-name.woff2',
   'fonts/NotoNastaliqUrdu-Regular.woff2', 'fonts/NotoNastaliqUrdu-Bold.woff2',
   'fonts/NotoNaskhArabic-Regular.woff2', 'fonts/NotoNaskhArabic-Bold.woff2',
   'fonts/Roboto-Regular.woff2', 'fonts/Roboto-Bold.woff2',
   'fonts/pdms-kalam.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
-  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-48.png'
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-48.png',
+  'images/pattern-mask.webp'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
