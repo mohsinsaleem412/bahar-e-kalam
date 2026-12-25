@@ -154,6 +154,10 @@ function renderList() {
 function show(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
   $('bottomBar').hidden = view === 'read';
+  /* v18.1: پڑھنے کا صفحہ مکمل سفید، کالا متن — تھیم/نقش صرف باہر */
+  document.body.classList.toggle('reading', view === 'read');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', view === 'read' ? '#ffffff' : '#022c22');
   window.scrollTo({ top: 0 });
 }
 

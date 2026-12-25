@@ -243,3 +243,82 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--gold);outline
 .section-card .scount,.chip,.read-cat,.empty-chips span,.about-chips span{color:#f6d98b;background:rgba(var(--tint),.78)}
 .section-card.active .scount{color:var(--goldink);background:rgba(61,47,4,.16)}
 .theme-circle.thumb-sunset{color:#451a03}
+
+/* ===== v17: hero two-colour glitch fix (Mohsin screenshot, Blue theme) =====
+   Root cause: every glass surface used backdrop-filter:blur over the fixed
+   body gradient + fixed pattern layer. On Android Chrome that backdrop
+   sampling repaints in tiles while scrolling/using the app, so half the
+   hero bar rendered lighter and half darker with a visible vertical split;
+   the hero's clipped gold glow circle (::after, 150px at the left corner)
+   lightened only the left part further, and background-attachment:fixed
+   on body is a known Android repaint-seam trigger.
+   Fix, class-wide: NO backdrop-filter anywhere; glass look kept with solid
+   smooth theme gradients (opaque, nothing sampled behind), hero glow
+   replaced by one soft full-bar light layer with no edge, body gradient
+   moved to its own fixed layer (no background-attachment:fixed). */
+body{background:var(--bg3);background-attachment:scroll}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 550px at 15% -5%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 60%),radial-gradient(750px 500px at 90% 92%,color-mix(in srgb,var(--gold2) 18%,transparent),transparent 60%),linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%);transform:translateZ(0)}
+body::before{z-index:1}
+:root{--panel:linear-gradient(155deg,color-mix(in srgb,var(--bg2) 84%,#fff 16%),color-mix(in srgb,var(--bg3) 90%,var(--bg2) 10%));--panel-deep:linear-gradient(155deg,color-mix(in srgb,var(--bg2) 72%,#fff 8%),var(--bg3))}
+.appbar{background:radial-gradient(130% 190% at 16% -30%,color-mix(in srgb,var(--gold2) 16%,transparent),transparent 62%),var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none;background-clip:padding-box}
+.appbar::after{display:none}
+.search-wrap,.section-card:not(.active),.kalam-card,.empty,.card,.pill-btn,.action-btn:not(.gold):not(.faved){background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
+.continue-card{background:linear-gradient(135deg,color-mix(in srgb,var(--bg2) 78%,var(--accent) 22%),color-mix(in srgb,var(--bg3) 88%,var(--gold2) 12%));backdrop-filter:none;-webkit-backdrop-filter:none}
+.bottom-bar{background:var(--panel-deep);backdrop-filter:none;-webkit-backdrop-filter:none}
+.quick-chip:not(.active){background:var(--panel-deep);backdrop-filter:none;-webkit-backdrop-filter:none}
+.quick-chip.active,.section-card.active,.dpill,.action-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+.font-ctl,.font-preview{background:var(--panel-deep);backdrop-filter:none;-webkit-backdrop-filter:none}
+.toast{background:var(--panel-deep);backdrop-filter:none;-webkit-backdrop-filter:none}
+.read-cat,.chip,.section-card:not(.active) .scount,.empty-chips span,.about-chips span{background:color-mix(in srgb,var(--bg3) 86%,#000 14%);backdrop-filter:none;-webkit-backdrop-filter:none}
+.theme-box span{background:rgba(0,0,0,.55);backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand-mark,.hero-mark,.empty-medal{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 42%,#064e3b),color-mix(in srgb,var(--bg3) 92%,#000 8%))}
+
+/* ===== v18.1: پڑھنے کا صفحہ مکمل سفید، متن کالا (محسن 25 Dec) =====
+   باہر کا UI/تھیم/نقش ویسا ہی؛ صرف کلام کھلنے پر سفید اسکرین۔
+   body.reading صرف view-read پر لگتی ہے (app.js show)۔ */
+body.reading{background:#fff;color:#000}
+body.reading::before,body.reading::after{content:none!important;display:none!important;opacity:0!important;visibility:hidden!important}
+body.reading #app{padding-bottom:40px}
+#view-read{color:#000}
+#view-read .read-card{background:#fff;color:#000;border:none;border-radius:0;box-shadow:none;margin-top:10px;padding:30px 18px 34px}
+#view-read .read-card::before{display:none}
+#view-read .read-card::after{display:none}
+#view-read .read-card h2{color:#000}
+#view-read .poet{color:#374151}
+#view-read .divider span{background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+#view-read .divider i{color:#92400e}
+#view-read .arabic{color:#000}
+#view-read .kalam-text,#view-read .misra{color:#000}
+#view-read .end-mark{color:#92400e}
+#view-read .stanza+.stanza::before{color:#92400e}
+#view-read mark{background:#fde68a;color:#000;border-radius:4px;padding:0 2px}
+#view-read ::selection{background:#fde68a;color:#000}
+/* کنٹرول سفید پر گہرے، واضح کنارے — سفید پر سفید/سنہرا پر سنہرا کہیں نہیں */
+#view-read .pill-btn{background:#fff;color:#111;border:1.5px solid #d1d5db;box-shadow:0 4px 14px rgba(0,0,0,.10)}
+#view-read .read-cat{color:#111;background:#f3f4f6;border:1.5px solid #d1d5db}
+#view-read .action-btn{background:#fff;color:#111;border:1.5px solid #d1d5db;box-shadow:0 4px 14px rgba(0,0,0,.10)}
+#view-read .action-btn.gold{background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--goldink);border:1.5px solid #d97706}
+#view-read .action-btn.faved{background:#fff1f2;color:#be123c;border:1.5px solid #fda4af}
+#view-read .font-ctl{background:#fff;border:1.5px solid #d1d5db;box-shadow:0 4px 14px rgba(0,0,0,.10)}
+#view-read .font-ctl button{background:#f3f4f6;color:#111;border:1px solid #d1d5db}
+#view-read .font-ctl button:active{background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--goldink)}
+#view-read .font-ctl .font-label{color:#111}
+#view-read .read-hint{color:#4b5563}
+#view-read .read-progress{background:#e5e7eb}
+#view-read .read-progress span{background:linear-gradient(90deg,#d97706,#b45309)}
+body.reading .toast{background:#111827;color:#fff;border:1px solid #111827;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+#view-read button:focus-visible{outline:2.5px solid #b45309;outline-offset:2px}
+@media (max-width:380px){#view-read .read-card{padding:28px 12px 32px}}
+
+/* v18.1 تعارف: رابطہ کارڈ */
+.contact-card{margin:20px 0 8px;padding:16px 16px 20px;border-radius:20px;background:color-mix(in srgb,var(--bg3) 80%,#000 20%);border:1px solid var(--goldline);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.28)}
+.contact-card h4{font-family:'PDMS Kalam',serif;font-weight:400;font-size:19px;line-height:1.8;color:#f6d98b}
+.about-card .contact-card p{font-size:15.5px;line-height:2.15;color:rgba(248,250,252,.92);margin-top:2px}
+.contact-number{display:block;margin-top:8px;font-size:25px;font-weight:700;letter-spacing:1.5px;color:#fff;text-decoration:none;direction:ltr;unicode-bidi:embed}
+.contact-number:active{color:#f6d98b}
+.contact-actions{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:7px 26px 10px;border-radius:999px;font-family:'PDMS Kalam',serif;font-size:16.5px;line-height:1.6;text-decoration:none;transition:transform .15s ease}
+.contact-btn:active{transform:scale(.96)}
+.contact-btn.whatsapp{background:#25d366;color:#052e16;border:1px solid #1eb85a;box-shadow:0 8px 20px rgba(37,211,102,.30)}
+.contact-btn.call{background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--goldink);border:1px solid color-mix(in srgb,var(--gold2) 70%,#fff);box-shadow:0 8px 20px color-mix(in srgb,var(--gold2) 34%,transparent)}
+.contact-btn:focus-visible,.contact-number:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
