@@ -1,12 +1,13 @@
 @font-face{font-family:'Noto Nastaliq Urdu';src:url('fonts/NotoNastaliqUrdu-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Noto Nastaliq Urdu';src:url('fonts/NotoNastaliqUrdu-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PDMS Kalam';src:url('fonts/pdms-kalam.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Aslam';src:url('fonts/aslam-name.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0020,U+0627,U+0628,U+0631,U+0644,U+0645,U+0650,U+06A9,U+06C1}
 @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/NotoNaskhArabic-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/NotoNaskhArabic-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Roboto';src:url('fonts/Roboto-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Roboto';src:url('fonts/Roboto-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-/* بہارِ کلام v12 — اوقاتِ نماز / اردو ایڈیٹر جیسا گہرا زمردی + سنہرا liquid-glass
-   فونٹ نقشہ مقرر کردہ: سرخی/عام اردو Nastaliq | عربی Naskh | نمبر Roboto | بٹن/مینیو/حصے/ایپ نام PDMS Kalam */
+/* بہارِ کلام v13 — اوقاتِ نماز / اردو ایڈیٹر جیسا گہرا زمردی + سنہرا liquid-glass
+   فونٹ نقشہ مقرر کردہ: سرخی/عام اردو Nastaliq | عربی Naskh | نمبر Roboto | بٹن/مینیو/حصے PDMS Kalam | ایپ نام Aslam (صرف نام کے حروف) */
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -29,10 +30,9 @@ h1,h2,h3{font-family:'Noto Nastaliq Urdu',serif}
 .brand{display:flex;align-items:center;gap:13px;min-width:0;position:relative;z-index:1}
 .brand-mark{flex:0 0 auto;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 42%,#064e3b),rgba(var(--tint),.9));border:1px solid var(--goldline);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(0,0,0,.35)}
 .brand-mark svg{width:27px;height:27px}
-.brand-text h1{line-height:0}
-.app-name-img{display:block;width:auto;max-width:100%}
-.brand-name-img{height:52px}
-/* ایپ کا نام فیض لاہوری نستعلیق میں لکھا ہوا آرٹ ورک ہے (فونٹ فائل شامل نہیں)؛ زیر را کے نیچے */
+.brand-text{min-width:0}
+.app-name-text{font-family:'Aslam','PDMS Kalam',serif;font-weight:400;color:#fff;white-space:nowrap}
+.brand-name-text{font-size:38px;line-height:1.3;padding:0}
 .dpill{flex:0 0 auto;position:relative;z-index:1;font-family:'PDMS Kalam',serif;font-size:14px;color:var(--gold);background:rgba(232,196,118,.14);border:1px solid var(--goldline);border-radius:999px;padding:5px 14px 8px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .search-wrap{margin-top:16px;display:flex;align-items:center;gap:10px;border-radius:999px;padding:5px 18px;background:linear-gradient(150deg,var(--glass2),rgba(var(--tint),.45));border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.2);transition:border-color .2s ease,box-shadow .2s ease}
 .search-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,196,118,.22),var(--shadow)}
@@ -102,8 +102,8 @@ h1,h2,h3{font-family:'Noto Nastaliq Urdu',serif}
 .about-card{text-align:center;padding:36px 24px 38px;border-color:var(--goldline)}
 .hero-mark{width:88px;height:88px;margin:0 auto 12px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 42%,#064e3b),rgba(var(--tint),.92));border:1px solid var(--goldline);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 30px rgba(0,0,0,.38)}
 .hero-mark svg{width:50px;height:50px}
-.about-name{line-height:0!important}
-.about-name-img{height:68px;margin:2px auto 10px}
+.about-card h3.about-name-text{font-family:'Aslam','PDMS Kalam',serif;font-size:48px;line-height:1.4;margin:0 auto 8px}
+.font-credit{margin-top:8px;font-size:11px}
 .about-card p{font-size:16px;line-height:2.2;color:var(--muted)}
 #view-read{padding-top:calc(14px + env(safe-area-inset-top))}
 .read-chrome{display:flex;align-items:center;justify-content:space-between;gap:10px;transition:opacity .3s ease,transform .3s ease}
@@ -138,7 +138,7 @@ body.immersive .read-chrome,body.immersive .read-hint{opacity:0;pointer-events:n
 .nav-btn svg{width:23px;height:23px}
 .nav-btn span{font-family:'PDMS Kalam',serif;font-size:14.5px;line-height:1.6}
 .nav-btn.active{color:var(--goldink);background:linear-gradient(145deg,var(--gold),var(--gold2));box-shadow:0 8px 20px color-mix(in srgb,var(--gold2) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.65)}
-@media (max-width:380px){.brand-name-img{height:46px}.about-name-img{height:60px}.brand-mark{width:44px;height:44px;border-radius:14px}.section-card{height:50px}.section-card .slabel{font-size:18px}.read-card{padding:36px 19px 38px}.theme-box span{font-size:11.5px;padding:0 6px 3px}.dpill{font-size:13px;padding:5px 11px 8px}}
+@media (max-width:380px){.brand-name-text{font-size:34px}.about-card h3.about-name-text{font-size:42px}.brand-mark{width:44px;height:44px;border-radius:14px}.section-card{height:50px}.section-card .slabel{font-size:18px}.read-card{padding:36px 19px 38px}.theme-box span{font-size:11.5px;padding:0 6px 3px}.dpill{font-size:13px;padding:5px 11px 8px}}
 @media (min-width:900px){#app{max-width:640px}}
 /* ===== v10 اسمارٹ تہہ ===== */
 .appbar-top{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}

@@ -1,9 +1,9 @@
-/* بہارِ کلام v12 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
-const CACHE = 'bahar-e-kalam-v12';
+/* بہارِ کلام v13 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
+const CACHE = 'bahar-e-kalam-v13';
 const ASSETS = [
   '.', 'index.html',
-  'styles.css?v=12', 'wallpapers.css?v=12', 'app.js?v=12', 'data.js?v=12',
-  'manifest.json', 'images/app-name-faiz-lahori.png?v=12',
+  'styles.css?v=13', 'wallpapers.css?v=13', 'app.js?v=13', 'data.js?v=13',
+  'manifest.json', 'fonts/aslam-name.woff2',
   'fonts/NotoNastaliqUrdu-Regular.woff2', 'fonts/NotoNastaliqUrdu-Bold.woff2',
   'fonts/NotoNaskhArabic-Regular.woff2', 'fonts/NotoNaskhArabic-Bold.woff2',
   'fonts/Roboto-Regular.woff2', 'fonts/Roboto-Bold.woff2',
