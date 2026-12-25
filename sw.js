@@ -1,8 +1,8 @@
-/* بہارِ کلام v18.1 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
-const CACHE = 'bahar-e-kalam-v18.1';
+/* بہارِ کلام v18.2 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
+const CACHE = 'bahar-e-kalam-v18.2';
 const ASSETS = [
   '.', 'index.html',
-  'styles.css?v=18.1', 'wallpapers.css?v=18.1', 'app.js?v=18.1', 'data.js?v=18.1',
+  'styles.css?v=18.2', 'wallpapers.css?v=18.2', 'app.js?v=18.2', 'data.js?v=18.2',
   'manifest.json', 'fonts/aslam-name.woff2',
   'fonts/NotoNastaliqUrdu-Regular.woff2', 'fonts/NotoNastaliqUrdu-Bold.woff2',
   'fonts/NotoNaskhArabic-Regular.woff2', 'fonts/NotoNaskhArabic-Bold.woff2',
@@ -10,7 +10,7 @@ const ASSETS = [
   'fonts/pdms-kalam.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-48.png',
-  'images/pattern-mask.webp'
+  'images/pattern.svg'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
