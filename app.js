@@ -234,7 +234,14 @@ $('shareBtn').onclick = async () => {
     try { await navigator.share({ title: current.title, text }); } catch { /* user cancelled */ }
   } else {
     try { await navigator.clipboard.writeText(text); toast('شیئر کے لیے کاپی ہو گیا'); }
-    catch { toast('شیئر نہیں ہو سکا'); }
+    catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+        toast('شیئر کے لیے کاپی ہو گیا');
+      } catch { toast('شیئر نہیں ہو سکا'); }
+    }
   }
 };
 $('backBtn').onclick = () => history.back();
@@ -266,6 +273,8 @@ document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
   if (nav === 'settings' || nav === 'about') { currentView = nav; show(nav); syncNav(); return; }
   currentView = 'home';
   activeCat = nav === 'fav' ? 'fav' : 'all';
+  /* ہوم/پسندیدہ پر آتے ہی پرانی تلاش صاف، تاکہ فہرست اور آگے پڑھیں درست دکھیں */
+  query = ''; searchInput.value = ''; $('clearSearch').hidden = true;
   show('home'); renderChips(); renderList(); syncNav();
 });
 
