@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pdms-kalam.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/aslam-name.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20.1">
+<link rel="stylesheet" href="styles.css?v=20.3">
 </head>
 <body>
 <main id="app">
@@ -75,7 +75,7 @@
       <p class="note">Your favourite kalam is saved on this phone.</p>
       <button id="installBtn2" class="install-btn" hidden><img class="install-icon" src="icons/icon-192.png" alt="" width="30" height="30">Install App</button>
       <p class="note" id="installHint">To install: open the browser menu (⋮) and tap “Install app” or “Add to Home screen”.</p>
-      <p class="note settings-version">Version <span class="num">20.1</span></p>
+      <p class="note settings-version">Version <span class="num">20.3</span></p>
     </div>
     <footer class="credit">Designed by Hafiz Mohsin Salfi</footer>
   </section>
@@ -84,10 +84,17 @@
   <section id="view-about" class="view">
     <h2 class="page-title">تعارف</h2>
     <div class="card about-card">
-      <div class="hero-mark"><img class="app-icon-img" src="icons/icon-512.png" alt="بہارِ کلام آئیکن" width="88" height="88"></div>
-      <h3 class="about-name app-name-text about-name-text">بہارِ کلام</h3>
-      <p>حمد، نعت، منقبت، نظم، کلام اور رباعی پڑھنے کی ایپ۔ پسندیدہ کلام محفوظ کریں، تلاش کریں، فونٹ بڑا چھوٹا کریں، کاپی اور شیئر کریں۔</p>
-      <div class="about-chips"><span>تلاش</span><span>پسندیدہ</span><span>کاپی · شیئر</span></div>
+      <div class="about-hero">
+        <div class="about-icon-ring"><div class="hero-mark"><img class="app-icon-img" src="icons/icon-512.png" alt="بہارِ کلام آئیکن" width="104" height="104"></div></div>
+        <h3 class="about-name app-name-text about-name-text">بہارِ کلام</h3>
+        <div class="about-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p class="about-intro">حمد، نعت، منقبت، نظم، کلام اور رباعی کا منتخب مجموعہ</p>
+        <div class="about-stats">
+          <div class="about-stat"><b class="num" id="aboutTotal">1</b><span>کل کلام</span></div>
+          <div class="about-stat"><b class="num" id="aboutCats">6</b><span>حصے</span></div>
+        </div>
+      </div>
+      <div class="about-body">
       <div class="contact-card">
         <h4>رابطہ</h4>
         <p>ایپ میں کوئی مسئلہ ہو، کوئی غلطی نظر آئے یا کوئی تجویز ہو تو براہِ کرم اس نمبر پر بتا دیں:</p>
@@ -97,10 +104,12 @@
           <a class="contact-btn call" href="tel:+923256773578">کال کریں</a>
         </div>
       </div>
-      <p class="credit big">Designed by Hafiz Mohsin Salfi</p>
-      <p class="credit">ورژن <span class="num">20.1</span></p>
-      <p class="credit"><a class="credit-mail" href="mailto:mohsinsaleem412@gmail.com">mohsinsaleem412@gmail.com</a></p>
-      <p class="credit font-credit">App name font: Aslam — Axis SoftMedia</p>
+      <div class="about-footer">
+        <p class="credit big">Designed by Hafiz Mohsin Salfi</p>
+        <p class="credit"><a class="credit-mail" href="mailto:mohsinsaleem412@gmail.com">mohsinsaleem412@gmail.com</a></p>
+        <p class="about-version">Version <span class="num">20.3</span></p>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -141,7 +150,7 @@
   <button data-nav="about" class="nav-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.5" fill="currentColor"/></svg><span>تعارف</span></button>
 </nav>
 
-<script src="data.js?v=20.1"></script>
-<script src="app.js?v=20.1"></script>
+<script src="data.js?v=20.3"></script>
+<script src="app.js?v=20.3"></script>
 </body>
 </html>

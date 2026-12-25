@@ -40,6 +40,8 @@ function counts() {
 function renderCounts() {
   const c = counts();
   $('totalPill').innerHTML = 'کل کلام <span class="num">' + DATA.length + '</span>';
+  const at = $('aboutTotal'); if (at) at.textContent = DATA.length;
+  const ac = $('aboutCats'); if (ac) ac.textContent = SECTIONS.length;
   const badge = $('favBadge');
   badge.hidden = c.fav === 0;
   badge.textContent = c.fav;
