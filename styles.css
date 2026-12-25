@@ -11,14 +11,15 @@
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-html[data-theme='emerald']{--bg1:#042f2e;--bg2:#064e3b;--bg3:#022c22;--tint:2,44,34;--accent:#34d399;--gold:#e8c476;--gold2:#f59e0b;--goldink:#3d2f04;--pat1:#e8c476;--pat2:#2f9e77;--patop:.30}
-html[data-theme='sunset']{--bg1:#2e1a04;--bg2:#5c3a0e;--bg3:#221203;--tint:46,26,4;--accent:#fbbf24;--gold:#f2d98c;--gold2:#f59e0b;--goldink:#3d2f04;--pat1:#f6d98b;--pat2:#d97706;--patop:.28}
-html[data-theme='blue']{--bg1:#0a2740;--bg2:#11486e;--bg3:#061a2c;--tint:6,26,44;--accent:#38bdf8;--gold:#e8c476;--gold2:#d9a441;--goldink:#33270a;--pat1:#d9b96a;--pat2:#38bdf8;--patop:.30}
-html[data-theme='purple']{--bg1:#251040;--bg2:#3d1d6e;--bg3:#180a2e;--tint:24,10,46;--accent:#c084fc;--gold:#e8c476;--gold2:#d9a441;--goldink:#33270a;--pat1:#d9b96a;--pat2:#c084fc;--patop:.30}
+html[data-theme='emerald']{--bg1:#042f2e;--bg2:#064e3b;--bg3:#022c22;--tint:2,44,34;--accent:#34d399;--gold:#e8c476;--gold2:#f59e0b;--goldink:#3d2f04;--pat1:#e8c476;--pat2:#2f9e77;--patop:.22;--patimg:url('images/pattern-emerald.svg');--patw:280px;--path:485px}
+html[data-theme='sunset']{--bg1:#2e1a04;--bg2:#5c3a0e;--bg3:#221203;--tint:46,26,4;--accent:#fbbf24;--gold:#f2d98c;--gold2:#f59e0b;--goldink:#3d2f04;--pat1:#f6d98b;--pat2:#d97706;--patop:.28;--patimg:url('images/pattern.svg');--patw:320px;--path:256px}
+html[data-theme='blue']{--bg1:#0a2740;--bg2:#11486e;--bg3:#061a2c;--tint:6,26,44;--accent:#38bdf8;--gold:#e8c476;--gold2:#d9a441;--goldink:#33270a;--pat1:#d9b96a;--pat2:#38bdf8;--patop:.34;--patimg:url('images/pattern-blue.svg');--patw:300px;--path:192px}
+html[data-theme='purple']{--bg1:#251040;--bg2:#3d1d6e;--bg3:#180a2e;--tint:24,10,46;--accent:#c084fc;--gold:#e8c476;--gold2:#d9a441;--goldink:#33270a;--pat1:#d9b96a;--pat2:#c084fc;--patop:.30;--patimg:url('images/pattern-purple.svg');--patw:300px;--path:301px}
 :root{--ink:#f8fafc;--muted:rgba(248,250,252,.78);--faint:rgba(248,250,252,.58);--glass2:rgba(255,255,255,.14);--line:rgba(255,255,255,.17);--goldline:rgba(232,196,118,.45);--paper:#fffdf4;--paper-ink:#17332a;--radius:24px;--shadow:0 14px 34px rgba(0,0,0,.32)}
 body{font-family:'Noto Nastaliq Urdu',serif;color:var(--ink);min-height:100dvh;background:radial-gradient(900px 550px at 15% -5%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 60%),radial-gradient(750px 500px at 90% 92%,color-mix(in srgb,var(--gold2) 18%,transparent),transparent 60%),linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%);background-attachment:fixed}
 /* v16: محسن کا دیا ہوا سنہرا اسلامی ستارہ نقش — پرانی ترچھی لائنز ختم، نقش پوری اسکرین پس منظر میں، رنگ تھیم کے ساتھ blend */
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--patop,.3);background:linear-gradient(155deg,var(--pat1),var(--pat2) 90%);-webkit-mask-image:url('images/pattern.svg');mask-image:url('images/pattern.svg');-webkit-mask-size:320px 256px;mask-size:320px 256px;-webkit-mask-repeat:repeat;mask-repeat:repeat;-webkit-mask-position:center top;mask-position:center top;transform:translateZ(0)}
+/* v18.3: ہر تھیم کا الگ ویکٹر نقش (محسن کی EPS فائلوں سے، پس منظر/متن ہٹا کر خالص SVG) */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--patop,.3);background:linear-gradient(155deg,var(--pat1),var(--pat2) 90%);-webkit-mask-image:var(--patimg);mask-image:var(--patimg);-webkit-mask-size:var(--patw) var(--path);mask-size:var(--patw) var(--path);-webkit-mask-repeat:repeat;mask-repeat:repeat;-webkit-mask-position:center top;mask-position:center top;transform:translateZ(0)}
 #app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px 122px}
 .view{display:none;animation:rise .32s ease both}
 .view.active{display:block}
