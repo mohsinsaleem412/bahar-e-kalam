@@ -32,7 +32,7 @@ const favs = () => { try { return new Set(JSON.parse(localStorage.getItem('bahar
 const saveFavs = s => localStorage.setItem('bahar-favs', JSON.stringify([...s]));
 
 const $ = id => document.getElementById(id);
-const norm = s => (s || '').toString().replace(/[ً-ٰٟـ‌]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ہ').replace(/ؤ/g, 'و').replace(/إ|أ|آ/g, 'ا').replace(/ى/g, 'ی').trim().toLowerCase();
+const norm = s => (s || '').toString().replace(/[ً-ٰٟـ‌]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ہ').replace(/ؤ/g, 'و').replace(/إ|أ|آ/g, 'ا').replace(/ى/g, 'ی').replace(/ھ/g, 'ہ').replace(/[،۔؟!؛:«»"'()\[\]]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const escapeHtml = s => (s || '').toString().replace(/[&<>"']/g, m =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const firstLine = d => ((d.text || '').split('\n').map(s => s.trim()).filter(Boolean)[0] || '');
@@ -142,12 +142,18 @@ function renderList() {
       <p>کسی کلام کو کھول کر پسندیدہ کا بٹن دبائیں، وہ یہاں محفوظ ہو جائے گا۔</p>
       <button class="empty-btn" id="emptyGoHome">سب کلام دیکھیں</button>`;
     const g = $('emptyGoHome'); if (g) g.onclick = () => { activeCat = 'all'; renderChips(); renderList(); syncNav(); };
-  } else {
+  } else if (query) {
     empty.innerHTML = `<div class="empty-mark" aria-hidden="true">✦</div>
       <p class="big">کچھ نہیں ملا</p>
       <p>تلاش کا لفظ بدل کر دیکھیں، یا تلاش صاف کر دیں۔</p>
       <button class="empty-btn" id="emptyClear">تلاش صاف کریں</button>`;
     const g = $('emptyClear'); if (g) g.onclick = () => $('clearSearch').click();
+  } else {
+    empty.innerHTML = `<div class="empty-mark" aria-hidden="true">✦</div>
+      <p class="big">${catLabel(activeCat)} میں ابھی کلام شامل نہیں ہوا</p>
+      <p>کلام شامل ہوتے ہی اسی حصے میں نظر آئے گا، ان شاء اللہ۔</p>
+      <button class="empty-btn" id="emptyGoAll">سب کلام دیکھیں</button>`;
+    const g = $('emptyGoAll'); if (g) g.onclick = () => { activeCat = 'all'; renderChips(); renderList(); syncNav(); };
   }
 }
 
@@ -157,12 +163,15 @@ function show(view) {
   /* v18.1: پڑھنے کا صفحہ مکمل سفید، کالا متن — تھیم/نقش صرف باہر */
   document.body.classList.toggle('reading', view === 'read');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', view === 'read' ? '#ffffff' : '#022c22');
+  if (meta) meta.setAttribute('content', view === 'read' ? '#ffffff' : THEME_COLORS[theme]);
   window.scrollTo({ top: 0 });
 }
 
+const THEME_COLORS = { emerald: '#022c22', sunset: '#221203', blue: '#061a2c', purple: '#180a2e' };
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && !document.body.classList.contains('reading')) meta.setAttribute('content', THEME_COLORS[theme]);
   localStorage.setItem('bahar-theme', theme);
   $('themeGrid').innerHTML = THEMES.map(t =>
     `<button class="theme-choice${theme === t.key ? ' active' : ''}" data-theme="${t.key}" aria-pressed="${theme === t.key}" aria-label="${t.label} theme"><span class="theme-circle thumb-${t.key}" aria-hidden="true">${theme === t.key ? '✓' : ''}</span><span class="theme-name">${t.label}</span></button>`
@@ -305,11 +314,12 @@ $('clearSearch').onclick = () => {
 };
 
 function syncNav() {
-  document.querySelectorAll('.nav-btn').forEach(b =>
-    b.classList.toggle('active',
-      b.dataset.nav === currentView ||
-      (b.dataset.nav === 'fav' && currentView === 'home' && activeCat === 'fav') ||
-      (b.dataset.nav === 'home' && currentView === 'home' && activeCat !== 'fav')));
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    const on = currentView === 'home'
+      ? b.dataset.nav === (activeCat === 'fav' ? 'fav' : 'home')
+      : b.dataset.nav === currentView;
+    b.classList.toggle('active', on);
+  });
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
   const nav = b.dataset.nav;
@@ -322,19 +332,28 @@ document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
 });
 
 let deferredInstall = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function syncInstallUI() {
+  const canPrompt = !!deferredInstall && !isStandalone();
+  $('installBtn').hidden = !canPrompt;
+  $('installBtn2').hidden = !canPrompt;
+  const hint = $('installHint');
+  if (hint) hint.hidden = canPrompt || isStandalone();
+}
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); deferredInstall = e; $('installBtn').hidden = false; $('installBtn2').hidden = false;
+  e.preventDefault(); deferredInstall = e; syncInstallUI();
 });
+window.addEventListener('appinstalled', () => { deferredInstall = null; syncInstallUI(); });
 const doInstall = async () => {
   if (!deferredInstall) return;
   deferredInstall.prompt();
   await deferredInstall.userChoice;
-  deferredInstall = null; $('installBtn').hidden = true; $('installBtn2').hidden = true;
+  deferredInstall = null; syncInstallUI();
 };
 $('installBtn').onclick = doInstall;
 $('installBtn2').onclick = doInstall;
 
-applyTheme(); applyFont(); renderCounts(); renderChips(); renderList(); syncNav();
+applyTheme(); applyFont(); renderCounts(); renderChips(); renderList(); syncNav(); syncInstallUI();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () =>
