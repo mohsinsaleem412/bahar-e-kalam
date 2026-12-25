@@ -11,14 +11,8 @@ const CATS = [
   { key: 'fav', label: 'پسندیدہ' },
 ];
 const SECTIONS = ['hamd', 'naat', 'manqabat', 'nazm', 'kalam', 'rubai'];
-const THEMES = [
-  { key: 'emerald', label: 'Emerald' },
-  { key: 'sunset', label: 'Golden' },
-  { key: 'blue', label: 'Blue' },
-  { key: 'purple', label: 'Purple' },
-];
-let theme = THEMES.some(t => t.key === localStorage.getItem('bahar-theme'))
-  ? localStorage.getItem('bahar-theme') : 'emerald';
+const THEMES = [{ key: 'cream', label: 'Cream' }];
+let theme = 'cream';
 const catLabel = k => (CATS.find(c => c.key === k) || {}).label || k;
 const verseCount = d => (d.text || '').split('\n').map(x => x.trim()).filter(Boolean).length;
 
@@ -167,16 +161,16 @@ function show(view) {
   window.scrollTo({ top: 0 });
 }
 
-const THEME_COLORS = { emerald: '#022c22', sunset: '#221203', blue: '#061a2c', purple: '#180a2e' };
+const THEME_COLORS = { cream: '#FAF3E3' };
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta && !document.body.classList.contains('reading')) meta.setAttribute('content', THEME_COLORS[theme]);
-  localStorage.setItem('bahar-theme', theme);
-  $('themeGrid').innerHTML = THEMES.map(t =>
+  const grid = $('themeGrid'); if (!grid) return;
+  grid.innerHTML = THEMES.map(t =>
     `<button class="theme-choice${theme === t.key ? ' active' : ''}" data-theme="${t.key}" aria-pressed="${theme === t.key}" aria-label="${t.label} theme"><span class="theme-circle thumb-${t.key}" aria-hidden="true">${theme === t.key ? '✓' : ''}</span><span class="theme-name">${t.label}</span></button>`
   ).join('');
-  $('themeGrid').querySelectorAll('.theme-choice').forEach(b => b.onclick = () => {
+  grid.querySelectorAll('.theme-choice').forEach(b => b.onclick = () => {
     theme = b.dataset.theme; applyTheme();
   });
 }

@@ -1,5 +1,5 @@
 {
- "background_color": "#073c32",
+ "background_color": "#FAF3E3",
  "description": "حمد، نعت، منقبت، نظم، کلام اور رباعی کا مجموعہ",
  "dir": "rtl",
  "display": "standalone",
@@ -28,5 +28,5 @@
  "scope": ".",
  "short_name": "بہارِ کلام",
  "start_url": ".",
- "theme_color": "#073c32"
+ "theme_color": "#FAF3E3"
 }

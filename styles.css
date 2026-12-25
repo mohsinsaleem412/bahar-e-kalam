@@ -556,3 +556,87 @@ html[data-theme='emerald'] .bottom-bar{background:rgba(4,42,33,.97)}
 .kalam-card .first-line{color:rgba(255,255,255,.69)}
 .kalam-card .poet-name,.kalam-card .verse-n{color:rgba(255,255,255,.62)}
 .credit{opacity:.72}
+
+/* ===== v19.2: background patterns removed completely (Mohsin) =====
+   ZIP UI otherwise unchanged; plain theme gradient only, no pattern
+   layer on any theme/screen. Reading page already plain white. */
+body::before{content:none!important;display:none!important;opacity:0!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+/* ===== v20.0: cream, simple, professional — themes + patterns removed (Mohsin) =====
+   One cream colour everywhere, dark readable text, deep emerald + muted
+   gold accents only. Layout/features unchanged. Reading stays white/black. */
+:root{--ink:#2E2A20;--muted:#6B6250;--faint:#8A7F68;--line:#E5D9BE;--goldline:#DEC98F;--gold:#B98A2F;--gold2:#A67C26;--goldink:#FFF8E7;--panel:#FFFDF7;--panel-deep:#FAF3E3;--shadow:0 6px 18px rgba(90,70,30,.07)}
+body{color:#2E2A20;background:#FAF3E3}
+body::after{background:linear-gradient(180deg,#FBF6E9 0%,#FAF3E3 45%,#F5EBD3 100%)}
+.appbar{background:#FFFDF7;border:1px solid #E5D9BE;box-shadow:0 6px 18px rgba(90,70,30,.07)}
+.brand-mark,.hero-mark,.empty-medal{background:#FFFDF7;border:1px solid #E5D9BE;box-shadow:none}
+.brand-name-text,.about-name{color:#14452C}
+.dpill{color:#5C4712;background:#F1E3BC;border:1px solid #DEC98F;box-shadow:none}
+.dpill .num{color:#5C4712}
+.intro-kicker{color:#9A7422}
+.intro-line{color:#5F5747}
+.search-wrap{background:#FFFDF7;border:1px solid #E5D9BE;box-shadow:0 4px 14px rgba(90,70,30,.05)}
+.search-wrap svg{color:#9A7422}
+.search-wrap input{color:#2E2A20}
+.search-wrap input::placeholder{color:#9A8F76}
+.clear-btn{color:#8A7F68}
+.quick-chip{background:#FFFDF7;color:#4A4232;border:1px solid #E5D9BE;box-shadow:none}
+.quick-chip.active{background:#175C3A;color:#FFF8E7;border-color:#175C3A;box-shadow:none}
+.section-card{background:#FFFDF7;border:1px solid #E5D9BE;box-shadow:0 4px 14px rgba(90,70,30,.05)}
+.section-card .slabel{color:#2E2A20}
+.section-card .scount{color:#7A5E18;background:#F4EAD0;border:1px solid #E5D9BE}
+.section-card.active{background:#175C3A;border-color:#175C3A;box-shadow:0 6px 16px rgba(23,92,58,.22)}
+.section-card.active .slabel{color:#FFF8E7}
+.section-card.active .scount{color:#FFF8E7;background:rgba(255,248,231,.18);border-color:transparent}
+.continue-card{background:#EEF3E4;border:1px solid #D8DFC2;box-shadow:none}
+.cont-icon{color:#175C3A;background:#FFFDF7;border:1px solid #D8DFC2}
+.cont-label{color:#9A7422}
+.cont-title{color:#2E2A20}
+.cont-sub{color:#6B6250}
+.continue-card .chev{color:#175C3A}
+.sechead h2{color:#2E2A20}
+.list-count{color:#9A7422}
+.kalam-card{background:#FFFDF7;border:1px solid #E5D9BE;box-shadow:0 4px 14px rgba(90,70,30,.05)}
+.kalam-card .title{color:#2E2A20}
+.kalam-card .first-line{color:#6B6250}
+.kalam-card .chip{color:#7A5E18;background:#F4EAD0;border:1px solid #E5D9BE}
+.kalam-card .poet-name,.kalam-card .verse-n{color:#8A7F68}
+.kalam-card .chev{color:#175C3A;background:#FAF3E3;border:1px solid #E5D9BE}
+.kalam-card .heart{color:#BE3455}
+.empty{background:#FFFDF7;border:1px dashed #DEC98F;color:#2E2A20;box-shadow:none}
+.empty p{color:#6B6250}
+.empty .big{color:#2E2A20}
+.empty-chips span{color:#7A5E18;background:#F4EAD0;border:1px solid #E5D9BE}
+.install-btn{background:#175C3A;color:#FFF8E7;border:1px solid #175C3A;box-shadow:0 6px 16px rgba(23,92,58,.20)}
+.credit{color:#8A7F68;opacity:1}
+.bottom-bar{background:rgba(255,253,247,.97);border:1px solid #E5D9BE;box-shadow:0 8px 24px rgba(90,70,30,.12)}
+.nav-btn{color:#7A6F57}
+.nav-btn.active{background:#175C3A;color:#FFF8E7;box-shadow:none}
+.nav-btn.active .nav-badge{background:#B98A2F;color:#FFF8E7}
+.nav-badge{background:#BE3455;color:#fff}
+.page-title,.settings-title{color:#2E2A20}
+.card,.settings-card,.about-card{background:#FFFDF7;border:1px solid #E5D9BE;box-shadow:0 6px 18px rgba(90,70,30,.07);color:#2E2A20}
+#view-settings .settings-card h3{color:#2E2A20}
+#view-settings .note{color:#6B6250}
+#view-settings .settings-version{color:#8A7F68}
+.font-ctl{background:#FAF3E3;border:1px solid #E5D9BE}
+.font-ctl button{background:#FFFDF7;color:#2E2A20;border:1px solid #E5D9BE}
+.font-ctl .font-label{color:#2E2A20}
+.font-preview{background:#FAF3E3;border:1px solid #E5D9BE}
+.fp-title{color:#14452C}
+.fp-line{color:#6B6250}
+.about-card p{color:#4A4232}
+.about-chips span{color:#7A5E18;background:#F4EAD0;border:1px solid #E5D9BE}
+.contact-card{background:#FAF3E3;border:1px solid #E5D9BE;box-shadow:none}
+.contact-card h4{color:#14452C}
+.about-card .contact-card p{color:#4A4232}
+.contact-number{color:#2E2A20}
+.contact-btn.call{background:linear-gradient(145deg,#D9BD7A,#C7A45B);color:#2C2414;border:1px solid #DEC98F;box-shadow:none}
+.toast{background:#2E2A20;color:#FFF8E7;border:1px solid #2E2A20}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid #B98A2F;outline-offset:2px}
+::selection{background:#F1E3BC;color:#2E2A20}
+/* v20.0 contrast sweep: about name/credits on cream */
+.about-card h3.about-name,.about-card .about-name-text{color:#14452C}
+.about-card .credit{color:#7A5E18}
+.about-card .credit-mail{color:#7A5E18}
+.empty .empty-medal{background:#FAF3E3}
