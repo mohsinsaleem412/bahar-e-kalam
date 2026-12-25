@@ -16,8 +16,8 @@
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pdms-kalam.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/aslam-name.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wallpapers.css?v=14">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="wallpapers.css?v=15">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 <main id="app">
@@ -61,28 +61,29 @@
     <footer class="credit">Designed by Hafiz Mohsin Salfi</footer>
   </section>
 
-  <!-- SETTINGS -->
-  <section id="view-settings" class="view">
-    <h2 class="page-title">سیٹنگز</h2>
-    <div class="card">
-      <h3>تھیم</h3>
-      <p class="note">پسند کا تھیم چنیں، پوری ایپ پر لگ جائے گا اور یاد بھی رہے گا۔</p>
-      <div class="theme-grid" id="themeGrid"></div>
+  <!-- SETTINGS (English) -->
+  <section id="view-settings" class="view" lang="en" dir="ltr">
+    <h2 class="page-title settings-title">Settings</h2>
+    <div class="card settings-card">
+      <h3>Theme</h3>
+      <p class="note">Choose a theme. It applies to the whole app and is remembered.</p>
+      <div class="theme-circles" id="themeGrid" role="group" aria-label="Theme"></div>
     </div>
-    <div class="card">
-      <h3>کلام کا فونٹ</h3>
-      <p class="note">پڑھنے والے صفحے کے متن کا سائز یہاں سے بھی بدلا جا سکتا ہے۔</p>
-      <div class="font-ctl wide" role="group" aria-label="فونٹ کا سائز">
-        <button id="setFontMinus" aria-label="فونٹ چھوٹا">−</button>
-        <span class="font-label">فونٹ <b id="setFontSizeNum" class="num"></b></span>
-        <button id="setFontPlus" aria-label="فونٹ بڑا">+</button>
+    <div class="card settings-card">
+      <h3>Font Size</h3>
+      <p class="note">Change the text size on the reading page.</p>
+      <div class="font-ctl wide" role="group" aria-label="Font size">
+        <button id="setFontMinus" aria-label="Decrease font size">−</button>
+        <span class="font-label">Font <b id="setFontSizeNum" class="num"></b></span>
+        <button id="setFontPlus" aria-label="Increase font size">+</button>
       </div>
-      <div class="font-preview"><span class="fp-title">بہارِ کلام</span><span class="fp-line">حمد · نعت · منقبت · نظم · کلام · رباعی</span></div>
+      <div class="font-preview" dir="rtl" lang="ur"><span class="fp-title">بہارِ کلام</span><span class="fp-line">حمد · نعت · منقبت · نظم · کلام · رباعی</span></div>
     </div>
-    <div class="card">
-      <h3>ایپ</h3>
-      <p class="note">پسندیدہ کلام اسی موبائل میں محفوظ رہتا ہے۔</p>
-      <button id="installBtn2" class="install-btn" hidden><img class="install-icon" src="icons/icon-192.png" alt="" width="30" height="30">ایپ موبائل میں لگائیں</button>
+    <div class="card settings-card">
+      <h3>App</h3>
+      <p class="note">Your favourite kalam is saved on this phone.</p>
+      <button id="installBtn2" class="install-btn" hidden><img class="install-icon" src="icons/icon-192.png" alt="" width="30" height="30">Install App</button>
+      <p class="note settings-version">Version <span class="num">15</span></p>
     </div>
     <footer class="credit">Designed by Hafiz Mohsin Salfi</footer>
   </section>
@@ -96,7 +97,7 @@
       <p>حمد، نعت، منقبت، نظم، کلام اور رباعی پڑھنے کی ایپ۔ پسندیدہ کلام محفوظ کریں، تلاش کریں، فونٹ بڑا چھوٹا کریں، کاپی اور شیئر کریں۔</p>
       <div class="about-chips"><span>تلاش</span><span>پسندیدہ</span><span>کاپی · شیئر</span></div>
       <p class="credit big">Designed by Hafiz Mohsin Salfi</p>
-      <p class="credit">ورژن <span class="num">14</span></p>
+      <p class="credit">ورژن <span class="num">15</span></p>
       <p class="credit">mohsinsaleem412@gmail.com</p>
       <p class="credit font-credit">App name font: Aslam — Axis SoftMedia</p>
     </div>
@@ -135,11 +136,11 @@
 <nav class="bottom-bar" id="bottomBar" aria-label="مینیو">
   <button data-nav="home" class="nav-btn active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z" fill="currentColor"/></svg><span>ہوم</span></button>
   <button data-nav="fav" class="nav-btn"><span class="nav-badge num" id="favBadge" hidden></span><svg viewBox="0 0 24 24"><path d="M12 20.5S4.7 15.9 2.6 11.4C1.1 8.2 3 5 6.2 5c1.9 0 3.5 1 4.4 2.5h2.8C14.3 6 15.9 5 17.8 5c3.2 0 5.1 3.2 3.6 6.4C19.3 15.9 12 20.5 12 20.5Z" fill="currentColor"/></svg><span>پسندیدہ</span></button>
-  <button data-nav="settings" class="nav-btn"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="17" cy="17" r="2.2" fill="currentColor"/></svg><span>سیٹنگز</span></button>
+  <button data-nav="settings" class="nav-btn"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="17" cy="17" r="2.2" fill="currentColor"/></svg><span class="nav-en">Settings</span></button>
   <button data-nav="about" class="nav-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.5" fill="currentColor"/></svg><span>تعارف</span></button>
 </nav>
 
-<script src="data.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

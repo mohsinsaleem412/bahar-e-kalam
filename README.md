@@ -1,5 +1,8 @@
 # بہارِ کلام
 
+## v15 (25 Dec 2026) — Settings in English, theme circles
+Settings screen is now fully in English (Settings / Theme / Font Size / Install App / Version, Roboto, LTR); bottom-bar Settings label is English too. Theme big preview boxes removed — four small circles in one row like the Auqat-e-Namaz app (Emerald, Golden, Blue, Purple), English name under each circle, gold ring + check on the selected one; same theme ids/storage, saved theme preserved. Hero کل کلام pill is now solid gold with dark bold text (was gold-on-gold, unreadable); all gold backgrounds audited for dark text on every theme. Rest of the app stays Urdu; icon, Aslam name text, smaller chips/boxes, offline and features unchanged from v14.
+
 ## v14 (25 Dec 2026) — نیا ایپ آئیکن ہر جگہ
 محسن کا دیا ہوا آئیکن (زمردی/سنہری کھلی کتاب + چاند) PWA آئیکن سیٹ میں لگا: 192، 512، maskable 512 (محفوظ حاشیے کے ساتھ)، apple-touch 180، favicon 32/48۔ ایپ کے اندر بھی یہی آئیکن: ہیرو میں نام کے ساتھ، تعارف میں بڑا، خالی حالت میں، اور انسٹال بٹنوں پر۔ ہوم پر سب کلام/پسندیدہ چپس اور چھ حصوں کے خانے مزید چھوٹے اور صاف ترتیب میں (چپ 46→40px، خانہ 54→45px)۔ باقی UI، فونٹس (نام اسلم اصل متن)، آف لائن اور فیچرز v13 جیسے ہی ہیں۔
 

@@ -12,10 +12,10 @@ const CATS = [
 ];
 const SECTIONS = ['hamd', 'naat', 'manqabat', 'nazm', 'kalam', 'rubai'];
 const THEMES = [
-  { key: 'emerald', label: 'زمردی' },
-  { key: 'sunset', label: 'سنہری' },
-  { key: 'blue', label: 'نیلی' },
-  { key: 'purple', label: 'جامنی' },
+  { key: 'emerald', label: 'Emerald' },
+  { key: 'sunset', label: 'Golden' },
+  { key: 'blue', label: 'Blue' },
+  { key: 'purple', label: 'Purple' },
 ];
 let theme = THEMES.some(t => t.key === localStorage.getItem('bahar-theme'))
   ? localStorage.getItem('bahar-theme') : 'emerald';
@@ -161,9 +161,9 @@ function applyTheme() {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('bahar-theme', theme);
   $('themeGrid').innerHTML = THEMES.map(t =>
-    `<button class="theme-box thumb-${t.key}${theme === t.key ? ' active' : ''}" data-theme="${t.key}" aria-pressed="${theme === t.key}" aria-label="تھیم ${t.label}"><span class="thumb-mock" aria-hidden="true"><i class="tm-hero"></i><i class="tm-line"></i><i class="tm-line short"></i><i class="tm-bar"></i></span><span class="thumb-label">${t.label}${theme === t.key ? ' ✓' : ''}</span></button>`
+    `<button class="theme-choice${theme === t.key ? ' active' : ''}" data-theme="${t.key}" aria-pressed="${theme === t.key}" aria-label="${t.label} theme"><span class="theme-circle thumb-${t.key}" aria-hidden="true">${theme === t.key ? '✓' : ''}</span><span class="theme-name">${t.label}</span></button>`
   ).join('');
-  $('themeGrid').querySelectorAll('.theme-box').forEach(b => b.onclick = () => {
+  $('themeGrid').querySelectorAll('.theme-choice').forEach(b => b.onclick = () => {
     theme = b.dataset.theme; applyTheme();
   });
 }
