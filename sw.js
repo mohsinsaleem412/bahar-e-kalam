@@ -1,8 +1,8 @@
-/* بہارِ کلام v19.0 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
-const CACHE = 'bahar-e-kalam-v19.0-fixed';
+/* بہارِ کلام v19.1 — مکمل آف لائن: پہلی بار آن لائن کھلنے کے بعد سب کچھ کیش سے */
+const CACHE = 'bahar-e-kalam-v19.1';
 const ASSETS = [
   '.', 'index.html',
-  'styles.css?v=19.0-fixed', 'app.js?v=19.0-fixed', 'data.js?v=19.0-fixed',
+  'styles.css?v=19.1', 'app.js?v=19.1', 'data.js?v=19.1',
   'manifest.json', 'fonts/aslam-name.woff2',
   'fonts/NotoNastaliqUrdu-Regular.woff2', 'fonts/NotoNastaliqUrdu-Bold.woff2',
   'fonts/NotoNaskhArabic-Regular.woff2', 'fonts/NotoNaskhArabic-Bold.woff2',

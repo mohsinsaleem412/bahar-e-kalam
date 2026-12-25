@@ -534,3 +534,25 @@ body::after{
 /* reading: white/black kept (v18.1 block above); title never orphans last word */
 #view-read .read-card h2{text-wrap:balance}
 .kalam-card .title{text-wrap:balance}
+
+/* ===== v19.1: UI bilkul ZIP jaisa (Mohsin) =====
+   Emerald/default screen = supplied ZIP exactly: faint pattern (.105),
+   ZIP greens, dark translucent کل کلام pill, ZIP text tones.
+   Other themes keep the same ZIP layout/tones, only tinted in their
+   own colour so the theme buttons actually work. Settings English
+   (approved fix) and balanced reading title stay. */
+html[data-theme='emerald'],html[data-theme='sunset'],html[data-theme='blue'],html[data-theme='purple']{--patop:.105}
+body::before{opacity:.105}
+html[data-theme='emerald']{--panel:linear-gradient(145deg,rgba(13,76,59,.96),rgba(4,48,38,.98));--panel-deep:rgba(3,42,33,.98)}
+html[data-theme='emerald'] body::after{background:radial-gradient(700px 420px at 92% 0%,rgba(217,189,122,.09),transparent 65%),linear-gradient(160deg,#073c32 0%,#064332 48%,#032c24 100%)}
+html[data-theme='emerald'] .appbar{background:linear-gradient(135deg,#0b5943,#073c31 72%)}
+html[data-theme='emerald'] .search-wrap{background:rgba(2,34,27,.48)}
+html[data-theme='emerald'] .continue-card{background:linear-gradient(120deg,#0d6048,#084432)}
+html[data-theme='emerald'] .bottom-bar{background:rgba(4,42,33,.97)}
+.dpill{color:#f1dfb5;font-weight:400;background:rgba(0,0,0,.13);border:1px solid rgba(217,189,122,.22);box-shadow:none}
+.dpill .num{color:#f1dfb5}
+.search-wrap input::placeholder{color:rgba(255,255,255,.57)}
+.intro-line{color:rgba(255,255,255,.83)}
+.kalam-card .first-line{color:rgba(255,255,255,.69)}
+.kalam-card .poet-name,.kalam-card .verse-n{color:rgba(255,255,255,.62)}
+.credit{opacity:.72}
