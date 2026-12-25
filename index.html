@@ -8,14 +8,16 @@
 <title>بہارِ کلام</title>
 <script>try{var t=localStorage.getItem('bahar-theme');if(['emerald','sunset','blue','purple'].indexOf(t)>-1)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pdms-kalam.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/aslam-name.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wallpapers.css?v=13">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="wallpapers.css?v=14">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <main id="app">
@@ -24,7 +26,7 @@
     <header class="appbar">
      <div class="appbar-top">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></span>
+        <span class="brand-mark"><img class="app-icon-img" src="icons/icon-192.png" alt="" width="48" height="48"></span>
         <span class="brand-text"><h1 class="app-name-text brand-name-text">بہارِ کلام</h1></span>
       </div>
       <span class="dpill" id="totalPill"></span>
@@ -55,7 +57,7 @@
     <div id="list" class="list"></div>
     <div id="empty" class="empty" hidden></div>
 
-    <button id="installBtn" class="install-btn" hidden>ایپ موبائل میں لگائیں</button>
+    <button id="installBtn" class="install-btn" hidden><img class="install-icon" src="icons/icon-192.png" alt="" width="30" height="30">ایپ موبائل میں لگائیں</button>
     <footer class="credit">Designed by Hafiz Mohsin Salfi</footer>
   </section>
 
@@ -80,7 +82,7 @@
     <div class="card">
       <h3>ایپ</h3>
       <p class="note">پسندیدہ کلام اسی موبائل میں محفوظ رہتا ہے۔</p>
-      <button id="installBtn2" class="install-btn" hidden>ایپ موبائل میں لگائیں</button>
+      <button id="installBtn2" class="install-btn" hidden><img class="install-icon" src="icons/icon-192.png" alt="" width="30" height="30">ایپ موبائل میں لگائیں</button>
     </div>
     <footer class="credit">Designed by Hafiz Mohsin Salfi</footer>
   </section>
@@ -89,12 +91,12 @@
   <section id="view-about" class="view">
     <h2 class="page-title">تعارف</h2>
     <div class="card about-card">
-      <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></div>
+      <div class="hero-mark"><img class="app-icon-img" src="icons/icon-512.png" alt="بہارِ کلام آئیکن" width="88" height="88"></div>
       <h3 class="about-name app-name-text about-name-text">بہارِ کلام</h3>
       <p>حمد، نعت، منقبت، نظم، کلام اور رباعی پڑھنے کی ایپ۔ پسندیدہ کلام محفوظ کریں، تلاش کریں، فونٹ بڑا چھوٹا کریں، کاپی اور شیئر کریں۔</p>
       <div class="about-chips"><span>تلاش</span><span>پسندیدہ</span><span>کاپی · شیئر</span></div>
       <p class="credit big">Designed by Hafiz Mohsin Salfi</p>
-      <p class="credit">ورژن <span class="num">13</span></p>
+      <p class="credit">ورژن <span class="num">14</span></p>
       <p class="credit">mohsinsaleem412@gmail.com</p>
       <p class="credit font-credit">App name font: Aslam — Axis SoftMedia</p>
     </div>
@@ -137,7 +139,7 @@
   <button data-nav="about" class="nav-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.5" fill="currentColor"/></svg><span>تعارف</span></button>
 </nav>
 
-<script src="data.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="data.js?v=14"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

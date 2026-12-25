@@ -132,7 +132,7 @@ function renderList() {
   if (items.length) { empty.hidden = true; return; }
   empty.hidden = false;
   if (DATA.length === 0) {
-    empty.innerHTML = `<div class="empty-medal" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></div>
+    empty.innerHTML = `<div class="empty-medal"><img class="app-icon-img" src="icons/icon-192.png" alt="" width="74" height="74"></div>
       <p class="big">ابھی کلام شامل نہیں ہوا</p>
       <p>حمد، نعت، منقبت، نظم، کلام اور رباعی — کلام شامل ہوتے ہی اسی جگہ نظر آئے گا، ان شاء اللہ۔</p>
       <div class="empty-chips">${SECTIONS.map(k => `<span>${catLabel(k)}</span>`).join('')}</div>`;
