@@ -45,23 +45,6 @@ function renderCounts() {
   badge.textContent = c.fav;
 }
 
-/* فوری چپس: سب / پسندیدہ / تازہ */
-function renderQuickChips() {
-  const c = counts();
-  const chips = [
-    { key: 'all', label: 'سب کلام', n: c.all },
-    { key: 'fav', label: '♥ پسندیدہ', n: c.fav },
-  ];
-  $('quickChips').innerHTML = chips.map(ch =>
-    `<button class="quick-chip${activeCat === ch.key ? ' active' : ''}" data-quick="${ch.key}" aria-pressed="${activeCat === ch.key}">${ch.label} <span class="num">${ch.n}</span></button>`
-  ).join('') + (query ? `<button class="quick-chip clear" data-quick="clear">تلاش صاف کریں ✕</button>` : '');
-  $('quickChips').querySelectorAll('[data-quick]').forEach(b => b.onclick = () => {
-    if (b.dataset.quick === 'clear') { $('clearSearch').click(); return; }
-    activeCat = b.dataset.quick; currentView = 'home';
-    renderChips(); renderList(); syncNav();
-  });
-}
-
 /* چھ حصے برابر گرڈ میں (3 + 3)، اسمارٹ خانے */
 function renderChips() {
   const c = counts();
@@ -79,7 +62,7 @@ function renderChips() {
     query ? 'تلاش کا نتیجہ' :
     activeCat === 'all' ? 'تازہ کلام' :
     activeCat === 'fav' ? 'پسندیدہ کلام' : catLabel(activeCat);
-  renderContinue(); renderQuickChips(); renderCounts();
+  renderContinue(); renderCounts();
 }
 
 /* آخری پڑھا ہوا کلام یاد رہے */
