@@ -20,15 +20,6 @@ const THEMES = [
 let theme = THEMES.some(t => t.key === localStorage.getItem('bahar-theme'))
   ? localStorage.getItem('bahar-theme') : 'emerald';
 const catLabel = k => (CATS.find(c => c.key === k) || {}).label || k;
-const svgI = inner => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
-const SECTION_ICONS = {
-  hamd: svgI('<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
-  naat: svgI('<path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z" fill="currentColor"/>'),
-  manqabat: svgI('<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'),
-  nazm: svgI('<path d="M5 6h14M5 10h10M5 14h14M5 18h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
-  kalam: svgI('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 18V4.5M19 18H6.7A1.7 1.7 0 0 0 5 19.7a1.7 1.7 0 0 0 1.7 1.8H19Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'),
-  rubai: svgI('<path d="M12 3l7 9-7 9-7-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'),
-};
 const verseCount = d => (d.text || '').split('\n').map(x => x.trim()).filter(Boolean).length;
 
 let activeCat = 'all';
@@ -55,27 +46,10 @@ function counts() {
 function renderCounts() {
   const c = counts();
   $('totalPill').innerHTML = 'کل کلام <span class="num">' + DATA.length + '</span>';
-  $('heroFavs').innerHTML = '♥ پسندیدہ <span class="num">' + c.fav + '</span>';
   const badge = $('favBadge');
   badge.hidden = c.fav === 0;
   badge.textContent = c.fav;
 }
-function renderHeroDate() {
-  const el = $('heroDate');
-  try {
-    const parts = new Intl.DateTimeFormat('ur-PK-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(new Date());
-    el.innerHTML = parts.map(pt => /\d/.test(pt.value) ? '<span class="num">' + pt.value + '</span>' : escapeHtml(pt.value)).join('');
-  } catch { el.hidden = true; }
-}
-function renderOnline() {
-  const on = navigator.onLine;
-  $('heroOffline').textContent = on ? 'آف لائن تیار' : 'آف لائن چل رہی ہے';
-  $('heroOffline').classList.toggle('is-off', !on);
-  const st = $('offlineStatus'); if (st) st.textContent = on ? 'آف لائن تیار ہے — نیٹ بند کر کے بھی کھلے گی' : 'ابھی آف لائن چل رہی ہے';
-  const dot = $('statusDot'); if (dot) dot.classList.toggle('is-off', !on);
-}
-window.addEventListener('online', renderOnline);
-window.addEventListener('offline', renderOnline);
 
 /* فوری چپس: سب / پسندیدہ / تازہ */
 function renderQuickChips() {
@@ -99,9 +73,8 @@ function renderChips() {
   const c = counts();
   $('sectionGrid').innerHTML = SECTIONS.map((k, i) =>
     `<button class="section-card${activeCat === k ? ' active' : ''}" data-cat="${k}" aria-pressed="${activeCat === k}" style="--i:${i}">
-       <span class="sicon">${SECTION_ICONS[k] || ''}</span>
        <span class="slabel">${catLabel(k)}</span>
-       <span class="scount"><span class="num">${c[k]}</span> کلام</span>
+       <span class="scount num">${c[k]}</span>
      </button>`
   ).join('');
   $('sectionGrid').querySelectorAll('.section-card').forEach(b => b.onclick = () => {
@@ -357,7 +330,7 @@ const doInstall = async () => {
 $('installBtn').onclick = doInstall;
 $('installBtn2').onclick = doInstall;
 
-applyTheme(); applyFont(); renderHeroDate(); renderOnline(); renderCounts(); renderChips(); renderList(); syncNav();
+applyTheme(); applyFont(); renderCounts(); renderChips(); renderList(); syncNav();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () =>
