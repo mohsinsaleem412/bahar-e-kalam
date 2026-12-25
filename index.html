@@ -12,19 +12,27 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NotoNastaliqUrdu-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wallpapers.css?v=9">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="preload" href="fonts/pdms-kalam.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="wallpapers.css?v=10">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <main id="app">
   <!-- HOME -->
   <section id="view-home" class="view active">
     <header class="appbar">
+     <div class="appbar-top">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></span>
         <span class="brand-text"><h1>بہارِ کلام</h1><small>حمد · نعت · منقبت · نظم · کلام · رباعی</small></span>
       </div>
       <span class="dpill" id="totalPill"></span>
+     </div>
+     <div class="hero-meta">
+       <span class="meta-chip" id="heroDate"></span>
+       <span class="meta-chip" id="heroFavs"></span>
+       <span class="meta-chip offline-chip" id="heroOffline">آف لائن تیار</span>
+     </div>
     </header>
 
     <div class="search-wrap">
@@ -33,13 +41,19 @@
       <button id="clearSearch" class="clear-btn" hidden aria-label="تلاش صاف کریں">✕</button>
     </div>
 
-    <nav class="section-grid" id="sectionGrid" aria-label="حصے"></nav>
+    <div class="quick-chips" id="quickChips" role="group" aria-label="فوری انتخاب"></div>
 
     <button id="continueCard" class="continue-card" hidden>
-      <span class="cont-label">وہیں سے آگے پڑھیں</span>
-      <span class="cont-title" id="continueTitle"></span>
-      <span class="cont-sub" id="continueSub"></span>
+      <span class="cont-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 4v16M10 8h6M10 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="cont-body">
+        <span class="cont-label">وہیں سے آگے پڑھیں</span>
+        <span class="cont-title" id="continueTitle"></span>
+        <span class="cont-sub" id="continueSub"></span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
+
+    <nav class="section-grid" id="sectionGrid" aria-label="حصے"></nav>
 
     <div class="sechead"><h2 id="listTitle">تازہ کلام</h2><span class="list-count num" id="listCount"></span></div>
     <div id="list" class="list"></div>
@@ -65,11 +79,12 @@
         <span class="font-label">فونٹ <b id="setFontSizeNum" class="num"></b></span>
         <button id="setFontPlus" aria-label="فونٹ بڑا">+</button>
       </div>
-      <p class="font-preview">بہارِ کلام</p>
+      <div class="font-preview"><span class="fp-title">بہارِ کلام</span><span class="fp-line">حمد · نعت · منقبت · نظم · کلام · رباعی</span></div>
     </div>
     <div class="card">
       <h3>ایپ</h3>
       <p class="note">ایک بار کھلنے کے بعد انٹرنیٹ کے بغیر بھی چلتی ہے۔ پسندیدہ کلام اسی موبائل میں محفوظ رہتا ہے۔</p>
+      <p class="status-row"><span class="status-dot" id="statusDot"></span><span id="offlineStatus">آف لائن تیار ہے</span></p>
       <button id="installBtn2" class="install-btn" hidden>ایپ موبائل میں لگائیں</button>
     </div>
     <footer class="credit">Designed by Hafiz Mohsin Salfi</footer>
@@ -82,13 +97,16 @@
       <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M42 6a26 26 0 1 0 16 34A30 30 0 0 1 42 6Z" fill="#e8c476"/><path d="M50 10l2.2 5.8L58 18l-5.8 2.2L50 26l-2.2-5.8L42 18l5.8-2.2Z" fill="#f4dc9a"/></svg></div>
       <h3 class="about-name">بہارِ کلام</h3>
       <p>حمد، نعت، منقبت، نظم، کلام اور رباعی پڑھنے کی ایپ۔ پسندیدہ کلام محفوظ کریں، تلاش کریں، فونٹ بڑا چھوٹا کریں، کاپی اور شیئر کریں۔</p>
+      <div class="about-chips"><span>تلاش</span><span>پسندیدہ</span><span>آف لائن</span><span>کاپی · شیئر</span></div>
       <p class="credit big">Designed by Hafiz Mohsin Salfi</p>
+      <p class="credit">ورژن <span class="num">10</span></p>
       <p class="credit">mohsinsaleem412@gmail.com</p>
     </div>
   </section>
 
   <!-- READING -->
   <section id="view-read" class="view">
+    <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
     <div class="read-chrome" id="readChromeTop">
       <button id="backBtn" class="pill-btn">‹ واپس</button>
       <span id="readCat" class="read-cat"></span>
@@ -118,12 +136,12 @@
 
 <nav class="bottom-bar" id="bottomBar" aria-label="مینیو">
   <button data-nav="home" class="nav-btn active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z" fill="currentColor"/></svg><span>ہوم</span></button>
-  <button data-nav="fav" class="nav-btn"><svg viewBox="0 0 24 24"><path d="M12 20.5S4.7 15.9 2.6 11.4C1.1 8.2 3 5 6.2 5c1.9 0 3.5 1 4.4 2.5h2.8C14.3 6 15.9 5 17.8 5c3.2 0 5.1 3.2 3.6 6.4C19.3 15.9 12 20.5 12 20.5Z" fill="currentColor"/></svg><span>پسندیدہ</span></button>
+  <button data-nav="fav" class="nav-btn"><span class="nav-badge num" id="favBadge" hidden></span><svg viewBox="0 0 24 24"><path d="M12 20.5S4.7 15.9 2.6 11.4C1.1 8.2 3 5 6.2 5c1.9 0 3.5 1 4.4 2.5h2.8C14.3 6 15.9 5 17.8 5c3.2 0 5.1 3.2 3.6 6.4C19.3 15.9 12 20.5 12 20.5Z" fill="currentColor"/></svg><span>پسندیدہ</span></button>
   <button data-nav="settings" class="nav-btn"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="17" cy="17" r="2.2" fill="currentColor"/></svg><span>سیٹنگز</span></button>
   <button data-nav="about" class="nav-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.5" fill="currentColor"/></svg><span>تعارف</span></button>
 </nav>
 
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
